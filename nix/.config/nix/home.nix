@@ -176,6 +176,14 @@
        default-cache-ttl 34560000    # 400 days: effectively never expire while agent runs
        max-cache-ttl 34560000        # 400 days: hard cap, same as above
     '';
+
+    # sshd runs this on every login: point a stable path at the forwarded agent so
+    # long-lived tmux panes survive reconnects. No-op without forwarding.
+    ".ssh/rc".text = ''
+      if [ -n "$SSH_AUTH_SOCK" ] && [ "$SSH_AUTH_SOCK" != "$HOME/.ssh/.auth_sock" ]; then
+        ln -sf "$SSH_AUTH_SOCK" "$HOME/.ssh/.auth_sock"
+      fi
+    '';
   };
 
   # Home Manager can also manage your environment variables through
