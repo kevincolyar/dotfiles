@@ -10,12 +10,14 @@
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows= "nixpkgs";
 
+    rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+
     # omp comes from ./omp-bin.nix (prebuilt GitHub release asset) instead of
     # github:can1357/oh-my-pi, whose omp derivation has no populated binary
     # cache and so builds rust natives + bun deps from source.
   };
 
-  outputs = { self, nixpkgs, nix-darwin, home-manager, ...}@inputs:
+  outputs = { self, nixpkgs, nix-darwin, home-manager, rex, ...}@inputs:
     let
       configuration = { pkgs, ... }: {
 
@@ -70,6 +72,8 @@
 
           modules = [
             ./is-kevinc-ub.nix
+            rex.homeManagerModules.default
+            ./rex.nix
           ];
         };
 
@@ -78,6 +82,8 @@
 
           modules = [
             ./kubi.nix
+            rex.homeManagerModules.default
+            ./rex.nix
           ];
         };
 
@@ -86,6 +92,8 @@
 
           modules = [
             ./thinkpad.nix
+            rex.homeManagerModules.default
+            ./rex.nix
           ];
         };
 

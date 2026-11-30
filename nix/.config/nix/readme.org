@@ -21,6 +21,18 @@ Install
     home-manager switch --flake ~/.dotfiles/nix/.config/nix#$HOST
 #+end_src
 
+** Rex (Linux)
+
+Enabled via =./rex.nix= on Linux home configurations. After the first
+=home-manager switch=, run once per machine:
+
+#+begin_src sh
+  # keep the rex user service running at boot and after logout
+  loginctl enable-linger
+  # xterm-rex SSH fallback (~/.ssh/config is not home-manager managed)
+  rex terminfo setup
+#+end_src
+
 ** Darwin
 
 Bootstrap nix-darwin
