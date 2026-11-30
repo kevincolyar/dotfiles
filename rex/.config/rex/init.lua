@@ -18,6 +18,9 @@ rex.bind("ctrl+f>s", "pane.split", { direction = "down" })
 rex.bind("ctrl+f>r", "client.config.reload")
 rex.bind("ctrl+f>c", "client.tab.new")
 rex.bind("ctrl+f>,", "client.tab.rename")
+for i = 1, 9 do
+  rex.bind("ctrl+f>" .. i, "client.tab.goto", { index = i })
+end
 
 -- WezTerm (~/.wezterm.lua)
 rex.bind("ctrl+shift+f", "client.window.fullscreen.toggle")
