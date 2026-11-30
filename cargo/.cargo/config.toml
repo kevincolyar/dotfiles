@@ -1,0 +1,6 @@
+# Debug info dominates target/debug size; keep backtrace line numbers only.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
