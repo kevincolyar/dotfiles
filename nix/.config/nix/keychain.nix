@@ -11,6 +11,9 @@ in
   # otherwise resolved via `gpg --list-secret-keys` -> gpg-agent (--agents is deprecated).
   programs.keychain = {
     enable = true;
+    # macOS: adopt launchd's ssh-agent, which GUI apps (Rex) inherit, instead of spawning
+    # a second one. It has no SSH_AGENT_PID, so keychain only takes it as "forwarded".
+    extraFlags = [ "--quiet" ] ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin "--ssh-allow-forwarded";
     keys = [
       "id_rsa"
       "3F72CA3F1139B71B" # Kevin Colyar <kevin@colyar.net>
