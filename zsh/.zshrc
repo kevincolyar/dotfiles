@@ -218,3 +218,9 @@ _zsh_source_first \
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main)
 
 unset -f _zsh_source_first
+
+# Rex prepends its bundled rex to PATH, but nix-darwin's shell init resets PATH.
+# Restore it last so terminals use the rex that matches the running server.
+if [[ -n $REX_BIN_DIR ]]; then
+  path=("$REX_BIN_DIR" ${path:#$REX_BIN_DIR})
+fi
