@@ -33,4 +33,7 @@ display:
   shimmer: disabled
 defaultThinkingLevel: auto
 claudeResets:
-  autoRedeem: "yes"
+  autoRedeem5h: "yes"
+  autoRedeemWeekly: "yes"
+dev:
+  autoqaConsent: granted
