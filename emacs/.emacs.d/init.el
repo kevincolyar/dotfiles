@@ -31,6 +31,7 @@
 (load "~/.emacs.d/config/ui.el")
 (load "~/.emacs.d/config/theme.el")
 (load "~/.emacs.d/config/termius.el")
+(load "~/.emacs.d/config/rex.el")
 (load "~/.emacs.d/config/key-mapping.el")
 (load "~/.emacs.d/config/crux.el")
 (load "~/.emacs.d/config/kirigami.el")
