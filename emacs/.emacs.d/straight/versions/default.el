@@ -87,6 +87,7 @@
  ("tempel" . "9299c5d0f35dbb02de2565404a082224c4d11654")
  ("tempel-collection" . "0ad9cf439449ed1ce5d7c8888d5254b7a45409f0")
  ("themes" . "a59202912ad55014e53a685eee6cd94130bdd4fd")
+ ("timeout" . "b1212984709c4b50c509ef6d3bd959951e5dcc91")
  ("transient" . "c2f20c45e7c2aee97d7279f287e8a6ad798a2cfd")
  ("ts.el" . "552936017cfdec89f7fc20c254ae6b37c3f22c5b")
  ("use-package" . "d6fe0bc5ced36ac6d2731d3cb04708b3071a5378")
