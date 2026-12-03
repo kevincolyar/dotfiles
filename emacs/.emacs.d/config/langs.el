@@ -12,6 +12,9 @@
 
 (use-package clojure-mode :defer t)
 (use-package basic-mode :defer t)
+;; No hcl-ts-mode ships with Emacs 31; MELPA's hcl-mode (purcell).
+(use-package hcl-mode
+  :mode ("\\.hcl\\'" "\\.nomad\\'"))
 
 (use-package web-mode
   :defer t
