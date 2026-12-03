@@ -76,9 +76,26 @@
 ;; (use-package org-modern
 ;;   :hook (org-mode . org-modern-mode))
 
-(use-package org-bullets
-  ;; :defer t
-  :hook (org-mode . org-bullets-mode))
+;; Hidden heading stars use `org-hide', whose foreground only matches the
+;; theme background.  With the TTY background left transparent (theme.el) that
+;; colour no longer matches, so the stars show.  Draw them as spaces instead.
+(use-package org-superstar
+  :hook (org-mode . org-superstar-mode)
+  :custom
+  (org-superstar-leading-bullet ?\s))
+
+(defun my/org-indent-blank-stars (set-line-properties &rest args)
+  "Draw `org-indent-mode's virtual heading stars as spaces.
+Covers `line-prefix' and the per-line `wrap-prefix' of wrapped headings."
+  (let ((bol (line-beginning-position)))
+    (apply set-line-properties args)
+    (dolist (prop '(line-prefix wrap-prefix))
+      (when-let* ((prefix (get-text-property bol prop)))
+        (subst-char-in-string ?* ?\s prefix t)))))
+
+(with-eval-after-load 'org-indent
+  (advice-add 'org-indent-set-line-properties
+              :around #'my/org-indent-blank-stars))
 
 ;; https://blog.aaronbieber.com/2017/03/19/organizing-notes-with-refile.html
 
