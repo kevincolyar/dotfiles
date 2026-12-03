@@ -13,11 +13,26 @@ local function block_call(api, method, session_id, block_id)
   return ok and res or {}
 end
 
-local function shorten_home(path, home)
-  if home and path:sub(1, #home) == home then
-    return "~" .. path:sub(#home + 1)
+-- First and last directories in full, one character for each in between
+-- (a leading dot is kept): ~/.dotfiles/emacs/.emacs.d/config/rex.el ->
+-- .dotfiles/e/.e/c/rex.el. Paths outside home keep their leading "/".
+local function shorten_cwd(path, home)
+  local prefix = "/"
+  home = home and home:gsub("/+$", "")
+  if home and (path .. "/"):sub(1, #home + 1) == home .. "/" then
+    path, prefix = path:sub(#home + 1), ""
   end
-  return path
+  local dirs = {}
+  for dir in path:gmatch("[^/]+") do
+    dirs[#dirs + 1] = dir
+  end
+  if #dirs == 0 then
+    return prefix == "" and "~" or "/"
+  end
+  for i = 2, #dirs - 1 do
+    dirs[i] = dirs[i]:match("^%.?[^.]") or dirs[i]
+  end
+  return prefix .. table.concat(dirs, "/")
 end
 
 -- "process - cwd" for a terminal block, or nil when neither is known.
@@ -31,7 +46,7 @@ function M.describe(api, session_id, block_id)
     parts[#parts + 1] = name:gsub("^%-", ""):match("[^/]+$")
   end
   if cwd then
-    parts[#parts + 1] = shorten_home(cwd, proc.home)
+    parts[#parts + 1] = shorten_cwd(cwd, proc.home)
   end
   return #parts > 0 and table.concat(parts, " - ") or nil
 end

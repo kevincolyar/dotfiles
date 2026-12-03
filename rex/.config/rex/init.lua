@@ -15,6 +15,34 @@ rex.bind("ctrl+f>shift+,", "pane.resize", { amount = 2, direction = "left" })
 rex.bind("ctrl+f>shift+.", "pane.resize", { amount = 2, direction = "right" })
 rex.bind("ctrl+f>v", "pane.split", { direction = "right" })
 rex.bind("ctrl+f>s", "pane.split", { direction = "down" })
+rex.bind("ctrl+f>z", "pane.zoom")
+rex.bind("ctrl+f>space", "client.palette.toggle")
+
+-- Copy mode's own keys aren't configurable and the server can't see whether a
+-- pane is in copy mode, so a "copy" key mode shadows it to give ctrl+[ a
+-- copy-mode meaning. Leaving copy mode another way (q, yank, click) leaves the
+-- key mode on until the next ctrl+[ or escape, which then sends nothing.
+rex.mode("copy")
+rex.action{
+  name = "copy_enter",
+  title = "Enter Copy Mode",
+  run = function()
+    rex.client.queue("pane.copy_mode.enter")
+    rex.client.queue("client.mode.enter", { name = "copy" })
+  end,
+}
+rex.action{
+  name = "copy_exit",
+  title = "Exit Copy Mode",
+  run = function()
+    rex.client.queue("pane.copy_mode.exit")
+    rex.client.queue("client.mode.exit")
+  end,
+}
+rex.bind("ctrl+f>[", "copy_enter")
+rex.bind("copy/ctrl+[", "copy_exit")
+rex.bind("copy/escape", "copy_exit")
+
 rex.bind("ctrl+f>r", "client.config.reload")
 rex.bind("ctrl+f>c", "client.tab.new")
 rex.bind("ctrl+f>,", "client.tab.rename")
@@ -122,17 +150,19 @@ rex.action{
   end,
 }
 
+-- The app steps through its own sidebar, which this config can only guess
+-- at: remote hosts come back in rex.servers() order, not sidebar order, and a
+-- click between two remote tabs is invisible here. Guessing skipped tabs.
+-- The app doesn't report which tab it lands on, so forget the tracked one;
+-- tab_last then starts from the server's active window.
 rex.action{
   name = "tab_step",
   title = "Next/Previous Tab",
   args = { delta = "integer" },
   run = function(ctx, args)
-    local view = view_of(ctx)
-    local list = all_tabs(view, true)
-    local i = index_of(list, current_tab(view))
-    if i then
-      switch_to(view, list, (i - 1 + args.delta) % #list + 1)
-    end
+    state.previous = current_tab(view_of(ctx))
+    state.current = nil
+    rex.client.queue(args.delta < 0 and "client.tab.previous" or "client.tab.next")
   end,
 }
 
