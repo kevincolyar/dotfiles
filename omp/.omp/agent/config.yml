@@ -37,3 +37,5 @@ claudeResets:
   autoRedeemWeekly: "yes"
 dev:
   autoqaConsent: granted
+contextFiles:
+  extra: ["AGENTS.local.md"]
