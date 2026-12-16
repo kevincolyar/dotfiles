@@ -1,6 +1,10 @@
 ;;; init.el --- Personal Emacs configuration -*- lexical-binding: t; -*-
 
 ;; Bootstrap straight.el
+;; The default `find-at-startup' walks every repo on each launch (~0.6s).
+;; Edits made in Emacs are caught on save; `straight-check-all' (run by
+;; ~/.dotfiles/update after pull/thaw) still finds changes made outside it.
+(setq straight-check-for-modifications '(check-on-save find-when-checking))
 (defvar bootstrap-version)
 (let ((bootstrap-file
        (expand-file-name
@@ -67,8 +71,8 @@
 (load "~/.emacs.d/config/embark.el")
 (load "~/.emacs.d/config/tramp.el")
 
-(load "~/.emacs.d/config/gptel.el")
-(load "~/.emacs.d/config/agent-shell.el")
+;; (load "~/.emacs.d/config/gptel.el")
+;; (load "~/.emacs.d/config/agent-shell.el")
 
 ;; Don't let Emacs' customize system pollute our configs
 (setq custom-file "~/.emacs.d/custom-vars.el")
