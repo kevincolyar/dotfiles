@@ -216,6 +216,15 @@
   # programs.fzf.keybindings = true;
 
   programs.direnv.enable = true;
+  # Provides `use devenv` for .envrc files that omit `eval "$(devenv direnvrc)"`.
+  # Loaded lazily: devenv's direnvrc and nix-direnv both define
+  # _nix_direnv_preflight, and direnv sources hm-nix-direnv.sh last.
+  xdg.configFile."direnv/lib/devenv.sh".text = ''
+    use_devenv() {
+      eval "$(${pkgs.devenv}/bin/devenv direnvrc)"
+      use_devenv "$@"
+    }
+  '';
 
   # zsh config is stow-managed: ~/.dotfiles/zsh/.zshrc
   # Do not set Home Manager programs.zsh.enable — it writes ~/.zshrc on switch.

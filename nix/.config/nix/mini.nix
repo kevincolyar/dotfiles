@@ -80,6 +80,8 @@
       "backblaze"
       "backblaze-restore"
       "blender"
+      "bambu-studio"
+      "bambu-connect"
       "brave-browser"
       "carbon-copy-cloner"
       "font-fira-code-nerd-font"
