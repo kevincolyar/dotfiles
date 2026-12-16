@@ -91,6 +91,7 @@
     vscode-langservers-extracted # for html-mode and css-mode
     marksman
     yaml-language-server
+    terraform-ls # emacs eglot, terraform-mode
 
     # shell
     bash-language-server

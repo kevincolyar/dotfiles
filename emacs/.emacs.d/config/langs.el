@@ -15,6 +15,9 @@
 ;; No hcl-ts-mode ships with Emacs 31; MELPA's hcl-mode (purcell).
 (use-package hcl-mode
   :mode ("\\.hcl\\'" "\\.nomad\\'"))
+;; Derives from hcl-mode. eglot (config/eglot.el) runs terraform-ls.
+(use-package terraform-mode
+  :mode ("\\.tf\\'" "\\.tfvars\\'"))
 
 (use-package web-mode
   :defer t

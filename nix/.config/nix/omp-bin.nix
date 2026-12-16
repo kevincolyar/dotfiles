@@ -7,7 +7,7 @@
 }:
 
 let
-  version = "19.4.2";
+  version = "19.7.0";
 
   # Prebuilt, self-contained Bun executables from GitHub Releases. Upstream's
   # flake advertises nix-community.cachix.org but its CI only runs
@@ -19,11 +19,11 @@ let
   assets = {
     aarch64-darwin = {
       asset = "omp-darwin-arm64";
-      hash = "sha256-XMAS6qxK2eWcuPdm5vPyZqAkVjTOwVg3uY6ynJs6JuI=";
+      hash = "sha256-85IUfvg23hmCN12Ds0Sb85T8re8PW4ScAI5mDheupqs=";
     };
     x86_64-darwin = {
       asset = "omp-darwin-x64";
-      hash = "sha256-lyjaEmjHy2KLgY5bvqRTXFWZ1iJ9dek1++sqI95ajuc=";
+      hash = "sha256-mR7zCS9QEAzPnXD0LwGlLNX1tvM+DLXK8LOlRR2rvio=";
     };
     # Linux release assets are dynamically linked (the musl ones against
     # /lib/ld-musl-x86_64.so.1, which does not exist under Nix), so the glibc
@@ -31,11 +31,11 @@ let
     # need nothing beyond glibc; the C++ runtime is linked statically.
     aarch64-linux = {
       asset = "omp-linux-arm64";
-      hash = "sha256-l2AStKr2Gw/KUX5/DwMijwVJJhJvM4XHqadlhGLGEyk=";
+      hash = "sha256-APMF5MHyM/+WiT7Qwkg6AMqitzJ32gh+PWKExMk3JDU=";
     };
     x86_64-linux = {
       asset = "omp-linux-x64";
-      hash = "sha256-XsDfOVWWiuALRgK5UxY1RWMd/rO8dT4ljaCl9f6AzTA=";
+      hash = "sha256-EFmJWDIR3dsTqcVsDmcfOA4z8Vq39+SgQlDn6qRBohY=";
     };
   };
 

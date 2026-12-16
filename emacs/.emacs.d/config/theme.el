@@ -208,10 +208,16 @@ nine-character binding that can never match."
   (require 'term/xterm nil t)
   (when (fboundp 'xterm--query)
     (let ((xterm-query-timeout (if (my/ssh-session-p) 1.0 0.3)))
+      ;; One handler on the shared prefix: synchronous `xterm--query' waits
+      ;; the full timeout once per handler when the terminal stays silent.
       (xterm--query
        "\e[?996n"
-       `(("\e[?997;1n" . ,(lambda () (setq my/color-scheme 'dark)))
-         ("\e[?997;2n" . ,(lambda () (setq my/color-scheme 'light))))
+       `(("\e[?997;" . ,(lambda ()
+                          (let ((mode (xterm--read-event-for-query)))
+                            (xterm--read-event-for-query) ; trailing `n'
+                            (pcase mode
+                              (?1 (setq my/color-scheme 'dark))
+                              (?2 (setq my/color-scheme 'light)))))))
        t))))
 
 (defun my/tty-on-focus-change ()

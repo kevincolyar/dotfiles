@@ -39,6 +39,22 @@
 
         # The platform the configuration will be used on.
         # nixpkgs.hostPlatform = "aarch64-darwin";
+
+        # Stop fseventsd emitting events for the Nix volume, so Finder doesn't
+        # resync /nix/store on every store change once it has followed a
+        # symlink into it. Undocumented marker; `no_log' would shadow it.
+        # Takes effect after a reboot.
+        # https://sandydoo.me/writing/2026-12-finder-on-macos-is-slowing-down-your-nix-builds/#the-fix
+        system.activationScripts.postActivation.text = ''
+          if [ ! -e /nix/.fseventsd/ignore ]; then
+            mkdir -p /nix/.fseventsd
+            touch /nix/.fseventsd/ignore
+            echo "added /nix/.fseventsd/ignore; reboot for it to take effect" >&2
+          fi
+          if [ -e /nix/.fseventsd/no_log ]; then
+            echo "warning: /nix/.fseventsd/no_log overrides /nix/.fseventsd/ignore" >&2
+          fi
+        '';
       };
     in
       {

@@ -37,6 +37,7 @@
          c++-ts-mode
          csharp-ts-mode
          markdown-ts-mode
+         terraform-mode
          ) . eglot-ensure)
 
   ;; `eglot-code-action-indications' defaults to `(eldoc-hint left-fringe
@@ -67,6 +68,7 @@
      ((python-mode python-ts-mode) . ("ty" "server"))
      ((nix-mode) . ("nixd"))
      ((markdown-mode markdown-ts-mode) . ("marksman"))
+     ((terraform-mode) . ("terraform-ls" "serve"))
      ;; SQL is linted by sqruff through flycheck (config/flycheck.el), not by
      ;; an LSP server: every SQL server packaged in nixpkgs is PostgreSQL-only
      ;; (squawk) or ships no diagnostics (sqls), and `sqruff lsp' publishes
