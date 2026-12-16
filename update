@@ -96,7 +96,8 @@ apply_here() {
       ;;
     Linux)
       step "[$host] home-manager switch"
-      home-manager switch --flake "$flake#$host"
+      # Same as `home-manager.backupFileExtension' on the darwin hosts.
+      home-manager switch -b backup --flake "$flake#$host"
       ;;
     *)
       echo "unsupported OS: $(uname -s)" >&2
